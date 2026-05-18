@@ -1,116 +1,151 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
-const menuData = [
-  {
-    persons: 4,
-    price: 68,
-    items: [
-      { en: "Beef Tenderloin in Maggi Sauce", zh: "美極牛柳粒" },
-      { en: "Steamed Tilapia", zh: "清蒸立魚" },
-      { en: "Hand Shredded Chicken or Chicken with Salt", zh: "手撕雞或貴妃雞" },
-      { en: "Stir Fried Fish Stomach with Hot Pepper", zh: "尖椒炒魚肚" },
-      { en: "Clams with Fish in Soup in Chiu Chow Style", zh: "潮式方魚浸蜆" }
-    ]
-  },
-  {
-    persons: 4,
-    price: 108,
-    items: [
-      { en: "Seafood and Fish Maw Thick Soup", zh: "海皇魚肚羹" },
-      { en: "Squabs (2 Pcs)", zh: "乳鴿 2 隻" },
-      { en: "Stir Fried Assorted Mushroom with Yam", zh: "鮮淮山炒雜菌" },
-      { en: "Vancouver Crab in Maggi Sauce or with Scallion and Ginger (Whole)", zh: "美極或薑蔥溫蟹 1 隻" },
-      { en: "Steamed Tilapia", zh: "清蒸立魚" }
-    ]
-  },
-  {
-    persons: 6,
-    price: 188,
-    items: [
-      { en: "Crabmeat and Fish Maw Thick Soup", zh: "蟹肉魚肚羹" },
-      { en: "Smoked Duck (Whole)", zh: "燻鴨 1 隻" },
-      { en: "Pork Ribs with Red Fermented Beancurd", zh: "南乳骨" },
-      { en: "Lobster in Maggi Sauce (4 lbs)", zh: "美極龍蝦 4 磅" },
-      { en: "Eel (Half)", zh: "白鱔 半條" },
-      { en: "Snow Pea Leaves with King Oyster Mushroom", zh: "王子菇扒豆苗" }
-    ]
-  },
-  {
-    persons: 6,
-    price: 208,
-    items: [
-      { en: "Shark's Fin Thick Soup with Seafood", zh: "海皇大生翅" },
-      { en: "Chicken with Salt (Whole)", zh: "貴妃雞 1 隻" },
-      { en: "Abalone (6 Persons)", zh: "鮑魚(6位)" },
-      { en: "Jumbo Crab with Salted Egg Yolk", zh: "金沙巨蟹" },
-      { en: "Steamed Eel with Sun Dried Mandarin (Half)", zh: "陳皮蒸白鱔 半條" },
-      { en: "Stir Fried Fish Stomach with XO Sauce", zh: "XO醬炒魚肚" }
-    ]
-  },
-  {
-    persons: 8,
-    price: 238,
-    items: [
-      { en: "Crab Meat and Fish Maw Thick Soup", zh: "蟹肉魚肚羹" },
-      { en: "Smoked Duck (Whole)", zh: "燻鴨 1 隻" },
-      { en: "Deep Fried Shrimp with King Oyster Mushroom", zh: "油泡皇子菇蝦球" },
-      { en: "Deep Fried Oyster (8 Pcs)", zh: "酥炸生蠔 8隻" },
-      { en: "Stir Fried Assorted Mushroom with Yam", zh: "鮮淮山炒雜菌" },
-      { en: "Eel (Half)", zh: "白鱔 半條" },
-      { en: "Jumbo Shrimp with Scallion and Ginger (2 Pcs)", zh: "薑蔥大蝦 兩隻" },
-      { en: "Jumbo Lobster with Scallion and Ginger (4 Lbs)", zh: "薑蔥大龍蝦 4磅" },
-      { en: "Steamed Abalone with Sun Dried Mandarin ( Pcs)", zh: "陳皮蒸鮑魚 8隻" },
-      { en: "Braise E-Fu Noodles", zh: "乾燒伊面" }
-    ]
-  }
+const setMenuPricing = [
+  { dishes: 3, price: 36.95 },
+  { dishes: 4, price: 45.95 },
+  { dishes: 5, price: 54.50 }
+];
+
+const setMenuItems = [
+  { id: 1, en: "Steamed Pork Belly with Miso", zh: "麵豉蒸五花腩" },
+  { id: 2, en: "Pork Belly w/ Lotus Roots in Red Fermented Beancurd", zh: "南乳藕片炒五花腩" },
+  { id: 3, en: "Salt and Chilly Pepper Fried Pork Ribs", zh: "椒鹽肉排" },
+  { id: 4, en: "Pork Ribs with Peking Sauce", zh: "京都肉排" },
+  { id: 5, en: "Beef with Bitter Melon", zh: "涼瓜牛肉" },
+  { id: 6, en: "Beef with Mushrooms", zh: "蘑菇牛肉" },
+  { id: 7, en: "Satay Beef with Mustard Greens", zh: "沙爹芥蘭牛肉" },
+  { id: 8, en: "Sweet and Sour Pork with Pineapple", zh: "菠蘿咕嚕肉" },
+  { id: 9, en: "Beef Short Ribs in Honey Sauce", zh: "蜜椒牛仔骨" },
+  { id: 10, en: "Beef Short Ribs in Chinese Style", zh: "中式牛仔骨" },
+  { id: 11, en: "Shredded Chicken with Chiu Chow Ginger", zh: "紫薑雞片" },
+  { id: 12, en: "Stir Fried Pig Intestine w/ Preserved Vegetables", zh: "味菜炒大腸" },
+  { id: 13, en: "Beef Brisket with Tofu Skin in Hot Pot", zh: "枝竹牛腩煲" },
+  { id: 14, en: "Pork Belly with Preserved Vegetables", zh: "梅菜扣肉" },
+  { id: 15, en: "Fish Fillet with Sweet Corn Sauce", zh: "粟米斑塊" },
+  { id: 16, en: "Fish with Tofu in Hot Pot", zh: "豆腐斑腩" },
+  { id: 17, en: "Fish Fillet with Vegetables", zh: "時菜龍利柳" },
+  { id: 21, en: "Taiwanese Special", zh: "台灣小炒" },
+  { id: 22, en: "Steamed Meat Patty w/ Dried Squids & Water Chest Nuts", zh: "新鮮魷皇蒸肉餅" },
+  { id: 23, en: "Oyster Omelet with Vegetables", zh: "菜脯蠔煎蛋" },
+  { id: 24, en: "Fried Egg with Shrimp", zh: "滑蛋蝦仁" },
+  { id: 25, en: "Stir Fried Beans with Eggplant", zh: "干煸茄子四季豆" },
+  { id: 26, en: "Eggplant with Garlic and Chili in Hot Pot", zh: "魚香茄子煲" },
+  { id: 33, en: "Pan Fried Tofu with Soy Sauce", zh: "豉油皇煎豆腐" },
+  { id: 34, en: "Steamed Trio Egg", zh: "三色蒸水蛋" },
+  { id: 41, en: "Braised Tofu", zh: "紅燒豆腐" }
+];
+
+const houseSpecials = [
+  { id: 42, en: "Fried Pig Intestine", zh: "炒大腸", price: 15.95 },
+  { id: 43, en: "Stir Fried Pig Intestine with Preserved Vegetables", zh: "味菜炒大腸", price: 15.95 },
+  { id: 44, en: "Spicy Stir Fried Pig Intestine", zh: "尖椒炒大腸", price: 15.95 },
+  { id: 45, en: "Steamed Pork Belly with Preserved Vegetables", zh: "家鄉梅菜扣肉", price: 14.95 },
+  { id: 46, en: "Pork Belly and Lotus Root with Red Fermented Beancurd", zh: "南乳藕片炒五花腩", price: 14.95 },
+  { id: 50, en: "Taiwanese Special Stir Fried", zh: "台灣小炒", price: 13.95 },
+  { id: 51, en: "Spicy Stir Fried Goose's Kidney", zh: "尖椒炒腎球", price: 15.95 },
+  { id: 54, en: "Small Conch with Black Bean Sauce", zh: "豉汁石螺", price: 16.95 },
+  { id: 55, en: "Steamed Small Conch with Garlic", zh: "生蒜蒸石螺", price: 16.95 },
+  { id: 56, en: "Vegetable Omelette", zh: "菜脯煎蛋角", price: 12.95 },
+  { id: 57, en: "Whitebait Fish Omelette", zh: "白飯魚煎蛋角", price: 16.95 },
+  { id: 60, en: "Salt and Spicy Pepper Fried Duck Chin", zh: "椒鹽鴨下巴", price: 13.95 },
+  { id: 63, en: "Beef Tenderloin in Maggi Sauce with Garlic", zh: "蒜香美極牛柳粒", price: 19.95 },
+  { id: 64, en: "Bitter Melon with Salted Egg Yolk", zh: "金沙涼瓜", price: 16.95 },
+  { id: 69, en: "Beef Tenderloin in Honey Sauce", zh: "蜜椒牛柳粒", price: 19.95 },
+  { id: 70, en: "Beef Tenderloin in BBQ Sauce with Mushrooms", zh: "燒汁野菌牛柳粒", price: 19.95 },
+  { id: 76, en: "Salt and Spicy Pepper Fried Pumpkin and King Oyster Mushroom", zh: "椒鹽南瓜拼皇子菇", price: 26.95 },
+  { id: 80, en: "Baked Deep Fried Oyster in Honey Sauce", zh: "蜜椒汁焗生蠔", price: 25.95 },
+  { id: 82, en: "Spicy Stir Fried Eel", zh: "尖椒黃鱔片", price: 28.95 },
+  { id: 84, en: "Boiled White Sea Cucumber Meat", zh: "白灼貴花蚌", price: 36.95 },
+  { id: 85, en: "Stir Fried Tiger Prawn with Garlic", zh: "金蒜干煎老虎蝦", price: 18.95 },
+  { id: 87, en: "Deep Fried Fish Fillet", zh: "脆皮龍利柳", price: 18.95 }
 ];
 
 const Menu = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const [activeTab, setActiveTab] = useState('set');
+  const { language } = useLanguage();
+
+  const content = {
+    en: {
+      title: "Our Menu",
+      setTab: "Set Menu",
+      houseTab: "House Special",
+      dishes: "Dishes",
+      note: "Pick your favorite dishes from the selection below:"
+    },
+    zh: {
+      title: "我們的菜單",
+      setTab: "自選和菜",
+      houseTab: "特式小炒",
+      dishes: "款菜",
+      note: "請從以下選項中挑選您喜愛的菜式："
+    }
+  };
+
+  const current = content[language];
 
   return (
     <section id="menu" style={styles.section} className="container">
-      <h2 className="section-title">Signature Set Meals</h2>
-      <p style={styles.description}>
-        Gather your loved ones and enjoy our specially curated set meals, featuring our freshest seafood and traditional delicacies.
-      </p>
+      <h2 className="section-title">{current.title}</h2>
       
-      <div style={styles.grid}>
-        {menuData.map((meal, index) => (
-          <div 
-            key={index} 
-            className="glass-panel" 
-            style={{
-              ...styles.card,
-              transform: hoveredCard === index ? 'translateY(-10px)' : 'none',
-              boxShadow: hoveredCard === index ? '0 15px 40px rgba(232, 106, 51, 0.15)' : 'var(--glass-shadow)',
-            }}
-            onMouseEnter={() => setHoveredCard(index)}
-            onMouseLeave={() => setHoveredCard(null)}
-          >
-            <div style={styles.cardHeader}>
-              <div>
-                <h3 style={styles.cardTitle}>{meal.persons} 位 <span style={styles.enTitle}>[{meal.persons} PERSONS]</span></h3>
-              </div>
-              <div style={styles.price}>
-                <span style={styles.currency}>$</span>{meal.price}
-              </div>
-            </div>
-            
-            <ul style={styles.itemList}>
-              {meal.items.map((item, i) => (
-                <li key={i} style={styles.listItem}>
-                  <div style={styles.zhText}>{item.zh}</div>
-                  <div style={styles.enText}>{item.en}</div>
-                </li>
-              ))}
-            </ul>
-            <div style={styles.cardFooter}>
-              <button className="btn btn-primary" style={styles.orderBtn}>Order Now</button>
-            </div>
-          </div>
-        ))}
+      <div style={styles.tabContainer}>
+        <button 
+          style={{...styles.tabBtn, ...(activeTab === 'set' ? styles.activeTab : {})}} 
+          onClick={() => setActiveTab('set')}
+        >
+          {current.setTab}
+        </button>
+        <button 
+          style={{...styles.tabBtn, ...(activeTab === 'house' ? styles.activeTab : {})}} 
+          onClick={() => setActiveTab('house')}
+        >
+          {current.houseTab}
+        </button>
       </div>
+
+      {activeTab === 'set' && (
+        <div className="animate-fade-in" style={styles.menuWrapper}>
+          <div style={styles.pricingContainer}>
+            {setMenuPricing.map((pricing, idx) => (
+              <div key={idx} className="glass-panel" style={styles.priceCard}>
+                <h3 style={styles.priceDishes}>{pricing.dishes} {current.dishes}</h3>
+                <div style={styles.priceAmount}>${pricing.price.toFixed(2)}</div>
+              </div>
+            ))}
+          </div>
+          <p style={styles.setMenuNote}>{current.note}</p>
+          <div style={styles.gridContainer}>
+            {setMenuItems.map((item) => (
+              <div key={item.id} style={styles.menuItem}>
+                <div style={styles.itemNumber}>{item.id}</div>
+                <div style={styles.itemDetails}>
+                  <div style={styles.primaryText}>{item[language]}</div>
+                  <div style={styles.secondaryText}>{language === 'en' ? item.zh : item.en}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'house' && (
+        <div className="animate-fade-in" style={styles.menuWrapper}>
+          <div style={styles.gridContainer}>
+            {houseSpecials.map((item) => (
+              <div key={item.id} style={styles.menuItem}>
+                <div style={styles.itemNumber}>{item.id}</div>
+                <div style={styles.itemDetails}>
+                  <div style={styles.itemHeader}>
+                    <div style={styles.primaryText}>{item[language]}</div>
+                    <div style={styles.housePrice}>${item.price.toFixed(2)}</div>
+                  </div>
+                  <div style={styles.secondaryText}>{language === 'en' ? item.zh : item.en}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 };
@@ -120,83 +155,104 @@ const styles = {
     paddingTop: '6rem',
     paddingBottom: '6rem',
   },
-  description: {
-    textAlign: 'center',
-    maxWidth: '700px',
-    margin: '0 auto 4rem auto',
-    color: '#666',
-    fontSize: '1.1rem',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-    gap: '2.5rem',
-  },
-  card: {
-    padding: '2rem',
+  tabContainer: {
     display: 'flex',
-    flexDirection: 'column',
-    transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-    background: 'white', // override glass slightly for menu
-    borderTop: '5px solid var(--primary-color)',
+    justifyContent: 'center',
+    gap: '1rem',
+    marginBottom: '3rem',
   },
-  cardHeader: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: '2rem',
-    borderBottom: '1px dashed #E0E0E0',
-    paddingBottom: '1rem',
-  },
-  cardTitle: {
-    fontSize: '1.8rem',
-    color: 'var(--text-dark)',
-    margin: 0,
-    fontFamily: "'Playfair Display', serif",
-  },
-  enTitle: {
-    fontSize: '1rem',
-    color: '#888',
-    fontWeight: 'normal',
+  tabBtn: {
+    padding: '0.8rem 2rem',
+    fontSize: '1.2rem',
     fontFamily: "'Outfit', sans-serif",
+    backgroundColor: 'transparent',
+    border: '2px solid var(--primary-color)',
+    borderRadius: '30px',
+    cursor: 'pointer',
+    color: 'var(--text-dark)',
+    transition: 'all 0.3s ease',
   },
-  price: {
-    fontSize: '2.5rem',
-    fontWeight: 700,
+  activeTab: {
+    backgroundColor: 'var(--primary-color)',
+    color: 'white',
+    boxShadow: '0 4px 15px rgba(232, 106, 51, 0.3)',
+  },
+  menuWrapper: {
+    backgroundColor: 'white',
+    padding: '3rem',
+    borderRadius: '20px',
+    boxShadow: 'var(--glass-shadow)',
+  },
+  pricingContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '2rem',
+    marginBottom: '2rem',
+    flexWrap: 'wrap',
+  },
+  priceCard: {
+    padding: '1.5rem 3rem',
+    textAlign: 'center',
+    borderTop: '4px solid var(--primary-dark)',
+  },
+  priceDishes: {
+    fontSize: '1.2rem',
+    color: '#666',
+    marginBottom: '0.5rem',
+  },
+  priceAmount: {
+    fontSize: '2rem',
+    fontWeight: 'bold',
     color: 'var(--primary-dark)',
     fontFamily: "'Playfair Display', serif",
   },
-  currency: {
+  setMenuNote: {
+    textAlign: 'center',
+    color: '#888',
+    marginBottom: '2rem',
+    fontStyle: 'italic',
+  },
+  gridContainer: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gap: '1.5rem 3rem',
+  },
+  menuItem: {
+    display: 'flex',
+    gap: '1rem',
+    alignItems: 'flex-start',
+    paddingBottom: '1rem',
+    borderBottom: '1px dashed #eee',
+  },
+  itemNumber: {
+    fontFamily: "'Playfair Display', serif",
     fontSize: '1.2rem',
-    marginRight: '5px',
+    fontWeight: 'bold',
+    color: 'var(--primary-color)',
+    minWidth: '25px',
   },
-  itemList: {
-    listStyle: 'none',
-    padding: 0,
-    margin: 0,
-    flexGrow: 1,
+  itemDetails: {
+    flex: 1,
   },
-  listItem: {
-    marginBottom: '1.2rem',
+  itemHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  zhText: {
-    fontSize: '1.2rem',
+  primaryText: {
+    fontSize: '1.1rem',
     fontWeight: 600,
     color: 'var(--text-dark)',
     marginBottom: '2px',
   },
-  enText: {
+  secondaryText: {
     fontSize: '0.9rem',
-    color: '#666',
+    color: '#888',
   },
-  cardFooter: {
-    marginTop: '2rem',
-    paddingTop: '1.5rem',
-    borderTop: '1px solid #F0F0F0',
-    textAlign: 'center',
-  },
-  orderBtn: {
-    width: '100%',
+  housePrice: {
+    fontWeight: 'bold',
+    color: 'var(--primary-dark)',
+    fontSize: '1.1rem',
   }
 };
 

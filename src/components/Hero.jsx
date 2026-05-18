@@ -1,18 +1,37 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Hero = () => {
+  const { language } = useLanguage();
+
+  const content = {
+    en: {
+      titleLine1: "Experience Authentic",
+      titleLine2: "Chinese Seafood",
+      subtitle: "Discover our exquisite set meals carefully crafted for your family and friends. Taste the freshness of the ocean with every bite.",
+      btnMenu: "Explore Menu"
+    },
+    zh: {
+      titleLine1: "品嚐正宗",
+      titleLine2: "海鮮小炒",
+      subtitle: "探索我們為您精心準備的自選和菜。每一口都能品嚐到海洋的鮮美與傳統風味。",
+      btnMenu: "查看菜單"
+    }
+  };
+
+  const current = content[language];
+
   return (
     <section id="home" style={styles.hero} className="animate-fade-in">
       <div style={styles.overlay}></div>
       <div className="container" style={styles.content}>
-        <h1 style={styles.title}>Experience Authentic <br/><span style={styles.highlight}>Chinese Seafood</span></h1>
-        <p style={styles.subtitle}>
-          Discover our exquisite set meals carefully crafted for your family and friends. 
-          Taste the freshness of the ocean with every bite.
-        </p>
+        <h1 style={styles.title}>
+          {current.titleLine1} <br/>
+          <span style={styles.highlight}>{current.titleLine2}</span>
+        </h1>
+        <p style={styles.subtitle}>{current.subtitle}</p>
         <div style={styles.buttons}>
-          <a href="#menu" className="btn btn-primary" style={styles.btnMain}>Explore Menu</a>
-          <a href="#contact" className="btn glass-panel" style={styles.btnSecondary}>Reservations</a>
+          <a href="#menu" className="btn btn-primary" style={styles.btnMain}>{current.btnMenu}</a>
         </div>
       </div>
     </section>
@@ -68,13 +87,6 @@ const styles = {
   btnMain: {
     padding: '1rem 2.5rem',
     fontSize: '1.1rem',
-  },
-  btnSecondary: {
-    padding: '1rem 2.5rem',
-    fontSize: '1.1rem',
-    color: 'var(--text-dark)',
-    background: 'rgba(255, 255, 255, 0.3)',
-    border: '1px solid rgba(255, 255, 255, 0.6)',
   }
 };
 

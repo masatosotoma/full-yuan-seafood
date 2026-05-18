@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const { language, setLanguage } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -10,6 +12,10 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const toggleLanguage = () => {
+    setLanguage(language === 'en' ? 'zh' : 'en');
+  };
 
   return (
     <nav style={{
@@ -22,12 +28,23 @@ const Navbar = () => {
     }}>
       <div className="container" style={styles.container}>
         <div style={styles.logo}>
-          Full Yuan <span style={{ color: 'var(--primary-dark)' }}>Seafood</span>
+          {language === 'en' ? 'Full Yuan ' : '福苑'}
+          <span style={{ color: 'var(--primary-dark)' }}>
+            {language === 'en' ? 'Seafood' : '海鮮小炒'}
+          </span>
         </div>
         <ul style={styles.navLinks}>
-          <li><a href="#home" style={styles.link}>Home</a></li>
-          <li><a href="#menu" style={styles.link}>Set Meals</a></li>
-          <li><a href="#contact" className="btn btn-primary" style={styles.contactBtn}>Book a Table</a></li>
+          <li><a href="#home" style={styles.link}>{language === 'en' ? 'Home' : '主頁'}</a></li>
+          <li><a href="#menu" style={styles.link}>{language === 'en' ? 'Menu' : '菜單'}</a></li>
+          <li>
+            <button 
+              onClick={toggleLanguage} 
+              style={styles.langBtn}
+              className="btn"
+            >
+              {language === 'en' ? '中文' : 'English'}
+            </button>
+          </li>
         </ul>
       </div>
     </nav>
@@ -67,8 +84,12 @@ const styles = {
     fontSize: '1.1rem',
     transition: 'color 0.3s',
   },
-  contactBtn: {
-    padding: '0.6rem 1.8rem',
+  langBtn: {
+    padding: '0.4rem 1.2rem',
+    border: '2px solid var(--primary-color)',
+    backgroundColor: 'transparent',
+    color: 'var(--text-dark)',
+    fontWeight: 600,
   }
 };
 
